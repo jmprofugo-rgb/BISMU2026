@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Flipbook - FIXED</title>
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <!-- Turn.js -->
+  <script src="https://cdn.jsdelivr.net/gh/blasten/turn.js@master/turn.min.js"></script>
+
+  <style>
+    body {
+	  margin: 0;
+	  font-family: Arial, sans-serif;
+	  text-align: center;
+
+	  background: url('background.jpg') no-repeat center center fixed;
+	  background-size: cover;
+	}
+
+	body::before {
+	  content: "";
+	  position: fixed;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  background: rgba(0,0,0,0.4); /* adjust darkness */
+	  z-index: -1;
+	}
+
+    #toolbar {
+      padding: 10px;
+      background: #111;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+    }
+
+    #flipbook {
+	  width: 800px;
+	  height: 600px;
+	  margin: 40px auto;
+	  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+	  border-radius: 10px;
+	}
+
+    .page {
+      width: 400px;
+      height: 600px;
+      background: transparent;
+    }
+
+    .page img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+	}
+	
+  </style>
+</head>
+<body>
+
+<div id="toolbar">
+  <button onclick="$('#flipbook').turn('previous')">⟵ Prev</button>
+  <button onclick="$('#flipbook').turn('next')">Next ⟶</button>
+</div>
+
+<div id="flipbook"></div>
+
+<script>
+  const totalPages = 52; // 🔥 CHANGE THIS
+
+  // Wait until everything is ready
+  $(document).ready(function () {
+
+    const flipbook = $("#flipbook");
+
+    // Add pages FIRST
+    for (let i = 1; i <= totalPages; i++) {
+      let page = $('<div class="page"></div>');
+      let img = $(`<img src="images/page${i}.jpg">`);
+
+      page.append(img);
+      flipbook.append(page);
+    }
+
+    // THEN initialize turn.js
+    flipbook.turn({
+      width: 800,
+      height: 600,
+      autoCenter: true,
+      display: 'double',
+      acceleration: true,
+      gradients: true,
+      elevation: 50
+    });
+
+  });
+</script>
+
+</body>
+</html>
